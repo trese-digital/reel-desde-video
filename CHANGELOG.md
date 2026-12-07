@@ -19,6 +19,12 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado
 - En Windows, sin `PYTHONIOENCODING=utf-8` la consola imprime los acentos rotos (cosmético).
 - `musica_inicio` en `tomas.json` para desfasar la música y alinear el primer golpe con el primer corte.
 
+## [0.2.1] - 2026-12-07
+
+### Corregido
+- `description` del frontmatter de `SKILL.md` entre comillas: contenía `: ` y un parser YAML estricto (otros agentes, skills.sh) lo rechazaba aunque Claude Code lo tolera.
+- `.gitattributes` con `eol=lf`: en Windows con `core.autocrlf=true` el checkout dejaba CRLF y el frontmatter no se leía.
+
 ## [0.2.0] - 2026-12-07
 
 ### Agregado

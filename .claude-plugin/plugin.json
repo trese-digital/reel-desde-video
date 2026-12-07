@@ -1,6 +1,6 @@
 {
   "name": "reel-desde-video",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Convierte video grabado con celular (incluso por WhatsApp) en un reel vertical 9:16: elige tomas midiendo cada cuadro, aplica el look que se configure, replica reels de referencia, corta al beat de la música y arma capas de texto y motion graphics en Hyperframes.",
   "author": {
     "name": "Trese Digital",
