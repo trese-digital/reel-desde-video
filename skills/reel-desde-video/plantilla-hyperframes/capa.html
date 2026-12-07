@@ -1,0 +1,55 @@
+<template>
+  <!-- ESQUELETO de la capa "{{ID}}" (tipo {{TIPO}}), generado por generar_hyperframes.py desde tomas.json.
+       Tiempos en el reel: {{INI}} - {{FIN}} s (duración {{DUR}} s). Posición inicial: "{{POSICION}}".
+       NO lleva diseño y NO SE ENTREGA ASÍ: diseñarla es obligatorio (2 niveles tipográficos, máx. 2 familias, paleta de
+       2-3 colores, velo para legibilidad, entrada por palabra/línea con máscara y salida limpia, zona segura; solo
+       animar transform y opacity, nunca letterSpacing ni propiedades de layout). DISEÑA AQUÍ: tipografía, colores, fondo oscuro detrás del texto, motion graphics y
+       animaciones; ver references/motion-graphics.md (catálogo de ideas, reglas de Hyperframes) y
+       references/diseno-textos.md (legibilidad). Reglas que siempre aplican:
+         - zona segura de 1080x1920 (la que mide hyperframes check): texto entre y=288 y y=1248, x >= 120 y borde
+           derecho x <= 780 si toca la franja y=840-1260 (riel de TikTok) o x <= 888 si queda arriba de y=840;
+           regla completa y cuándo se acepta un aviso en references/diseno-textos.md.
+         - que NO tape caras ni el sujeto de la toma: mira el snapshot y, si lo tapa, cambia la posición o la toma.
+         - máximo ~5 palabras por línea; que se quede al menos ~1.2 s completo antes de salir.
+         - las animaciones aparecen en el corte o en el beat, y salen ~0.25 s antes de que acabe la capa.
+         - nunca inventes datos del cliente (contacto, precios, dirección): si faltan, déjalos genéricos. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #{{ID}}-contenido {
+      position: absolute;
+      {{POSICION_CSS}}
+      color: #fff;
+      font-family: sans-serif;
+      font-size: 56px;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+    #{{ID}}-contenido p {
+      margin: 0 0 16px;
+    }
+    #{{ID}}-contenido img {
+      display: inline-block;
+      max-width: 700px;
+      max-height: 320px;
+    }
+  </style>
+  <div id="root" data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}"{{VARIABLES_ATTR}}>
+    <!-- DISEÑA AQUÍ (opcional): contenedor de fondo vacío para un velo, color o forma detrás del contenido.
+    <div id="{{ID}}-bg" class="clip" data-start="0" data-duration="{{DUR}}" style="position:absolute;inset:0"></div>
+    -->
+    <!-- data-layout-allow-overlap: la capa puede traslaparse con otras; quítalo si tu diseño no se traslapa -->
+    <div id="{{ID}}-contenido" class="clip" data-start="0" data-duration="{{DUR}}" data-layout-allow-overlap>
+{{CONTENIDO}}
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // DISEÑA AQUÍ: animaciones de entrada y salida de esta capa (duración total {{DUR}} s; tiempos de TODAS las capas:)
+{{TIEMPOS}}
+    // Usa fromTo (no from/to sueltos), no animes el .clip ni uses CSS transform en lo que anima GSAP.
+    window.__timelines["{{ID}}"] = tl;
+  </script>
+</template>

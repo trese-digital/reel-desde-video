@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es" data-variant="registro-a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reel-desde-video · skill para Claude Code · trese</title>
+<meta name="description" content="skill gratuita para Claude Code: convierte video grabado con celular en un reel vertical profesional. mide cada cuadro, elige las mejores tomas, estabiliza, da color y exporta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='M120 40 L210 195 Q120 175 30 195 Z' fill='%23010fe1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #010fe1; --azul-hover: #000bb8; --negro: #0a0a0a; --gris: #ededed; --blanco: #ffffff;
+    --muted: #5a5a5a; --borde: #d4d4d4;
+    --display: "Inter Tight", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sombra: 4px 4px 0 var(--negro);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--gris); color: var(--negro); font: 400 17px/1.6 var(--body); }
+  a { color: var(--azul); }
+  :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  svg.i { width: 28px; height: 28px; flex: none; }
+
+  /* header */
+  header { padding: 22px 0; border-bottom: 1px solid var(--borde); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header .marca { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--negro); }
+  header .marca svg { height: 34px; width: auto; }
+  header .tag { font: 500 13px var(--mono); color: var(--muted); border-left: 1px solid var(--borde); padding-left: 14px; }
+  header nav a { font: 600 15px var(--body); color: var(--negro); text-decoration: none; margin-left: 22px; }
+  header nav a:hover { color: var(--azul); }
+
+  /* hero */
+  .hero { padding-top: 72px; padding-bottom: 64px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+  .kicker { font: 500 13px var(--mono); color: var(--azul); letter-spacing: .04em; margin-bottom: 18px; }
+  h1 { font: 800 clamp(40px, 6vw, 76px)/1.03 var(--display); letter-spacing: -0.03em; }
+  h1 em { font-style: normal; color: var(--azul); }
+  .lead { font-size: 20px; margin: 22px 0 28px; max-width: 34em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+  .chip { font: 500 13px var(--mono); border: 1px solid var(--borde); background: var(--blanco); padding: 5px 10px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 16px var(--display); padding: 15px 22px; border: 2px solid var(--negro); text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn-pri { background: var(--azul); color: var(--blanco); box-shadow: var(--sombra); }
+  .btn-pri:hover { background: var(--azul-hover); transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--negro); }
+  .btn-sec { background: var(--blanco); color: var(--negro); }
+  .btn-sec:hover { transform: translate(-2px,-2px); box-shadow: var(--sombra); }
+
+  /* telefono abstracto */
+  .tel { justify-self: center; width: 270px; aspect-ratio: 9/16; border: 2px solid var(--negro); background: var(--negro); box-shadow: 8px 8px 0 var(--azul); position: relative; overflow: hidden; }
+  .tel .toma { position: absolute; inset: 0; background: linear-gradient(160deg, #3a2a20 0%, #8a4a22 45%, #d9a441 100%); }
+  .tel .scan { position: absolute; left: 0; right: 0; height: 2px; background: var(--azul); box-shadow: 0 0 0 1px rgba(1,15,225,.25); top: 38%; }
+  .tel .dato { position: absolute; left: 14px; top: 14px; font: 500 11px var(--mono); color: var(--blanco); background: rgba(10,10,10,.7); padding: 4px 7px; }
+  .tel .dato b { color: #9aa1ff; font-weight: 500; }
+  .tel .rot { position: absolute; left: 18px; right: 18px; bottom: 120px; color: var(--blanco); font: 800 28px/1.05 var(--display); letter-spacing: -0.02em; }
+  .tel .rot span { display: block; font: 500 11px var(--mono); color: #9aa1ff; margin-bottom: 8px; }
+  .tel .linea { position: absolute; left: 14px; right: 14px; bottom: 18px; display: flex; gap: 3px; height: 30px; }
+  .tel .linea i { flex: 1; background: rgba(255,255,255,.22); }
+  .tel .linea i.ok { background: var(--azul); }
+
+  /* secciones */
+  section.sec { padding: 72px 0; border-top: 1px solid var(--borde); }
+  .num { font: 500 14px var(--mono); color: var(--azul); }
+  h2 { font: 800 clamp(32px, 4.2vw, 52px)/1.08 var(--display); letter-spacing: -0.02em; margin: 8px 0 14px; }
+  .intro { color: var(--muted); max-width: 40em; margin-bottom: 36px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { background: var(--blanco); border: 1px solid var(--borde); padding: 24px; }
+  .card h3 { font: 700 20px/1.25 var(--display); margin: 14px 0 8px; }
+  .card p { font-size: 15.5px; color: #2a2a2a; }
+  .card svg.i { color: var(--azul); }
+
+  /* tabla requisitos */
+  table { width: 100%; border-collapse: collapse; background: var(--blanco); border: 2px solid var(--negro); box-shadow: var(--sombra); }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--borde); vertical-align: top; font-size: 15.5px; }
+  th { font: 700 14px var(--display); background: var(--negro); color: var(--blanco); }
+  td code, p code, li code { font: 500 14px var(--mono); background: var(--gris); padding: 1px 5px; }
+  .opc { font: 500 12px var(--mono); color: var(--muted); }
+
+  /* bloques de copiar */
+  .copiar { position: relative; background: var(--negro); color: #eaeaea; border: 2px solid var(--negro); box-shadow: 6px 6px 0 var(--azul); margin: 18px 0 8px; }
+  .copiar pre { font: 400 14.5px/1.65 var(--mono); padding: 22px 22px 22px; white-space: pre-wrap; word-break: break-word; }
+  .copiar .eti { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2a2a; padding: 10px 14px 10px 22px; font: 500 12px var(--mono); color: #9a9a9a; }
+  .copiar button { font: 700 13px var(--display); background: var(--azul); color: var(--blanco); border: 0; padding: 8px 14px; cursor: pointer; }
+  .copiar button:hover { background: var(--azul-hover); }
+  .nota { font-size: 15px; color: var(--muted); }
+
+  /* pasos */
+  ol.pasos { list-style: none; counter-reset: p; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 2px solid var(--negro); background: var(--blanco); }
+  ol.pasos li { counter-increment: p; padding: 22px 24px 22px 74px; position: relative; border-bottom: 1px solid var(--borde); border-right: 1px solid var(--borde); }
+  ol.pasos li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 22px; top: 20px; font: 500 15px var(--mono); color: var(--azul); }
+  ol.pasos b { font: 700 17px var(--display); display: block; margin-bottom: 4px; }
+  ol.pasos span { font-size: 15px; color: #2a2a2a; }
+
+  /* aprendizajes */
+  ul.aprend { list-style: none; display: grid; gap: 12px; }
+  ul.aprend li { display: flex; gap: 14px; background: var(--blanco); border: 1px solid var(--borde); padding: 18px 20px; font-size: 15.5px; }
+  ul.aprend svg.i { color: var(--azul); width: 22px; height: 22px; margin-top: 2px; }
+
+  /* faq */
+  h2 + details { margin-top: 28px; }
+  details { background: var(--blanco); border: 1px solid var(--borde); margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 18px 22px; font: 700 18px var(--display); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 500 22px var(--mono); color: var(--azul); }
+  details[open] summary::after { content: "–"; }
+  details p { padding: 0 22px 20px; font-size: 15.5px; max-width: 52em; }
+
+  /* cta final */
+  .cierre { background: var(--azul); color: var(--blanco); padding: 72px 0; }
+  .cierre h2 { color: var(--blanco); }
+  .cierre p { max-width: 36em; margin-bottom: 28px; font-size: 18px; }
+  .cierre .btn-sec { border-color: var(--blanco); }
+
+  footer { padding: 36px 0 44px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  footer .f { display: flex; gap: 14px; align-items: center; }
+  footer svg { width: 30px; height: 30px; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 40px; }
+    .tel { width: 230px; }
+    .grid4 { grid-template-columns: repeat(2, 1fr); }
+    .grid2, ol.pasos { grid-template-columns: 1fr; }
+    header nav { display: none; }
+  }
+  @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } .wrap { padding: 0 20px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="https://trese.mx" aria-label="trese, ir al sitio">
+      <svg viewBox="0 0 510 180" role="img" aria-label="trese"><path d="M 75 25 L 135 150 Q 75 138 15 150 Z" fill="#010fe1"/><g transform="translate(170 39) scale(0.656)" fill="#0a0a0a"><path d="M16.5,62.58L0,60.58l3.3-23.93,16.5,2L25.22,0h23.93l-5.42,38.66,16.97-2-3.3,23.93-17.09,2-6.25,44.67-1.3,8.96c-.63,4.87,0,8.29,1.89,10.25,1.34,1.34,3.61,2,6.84,2h6.25l-3.42,23.93h-6.25c-10.22,0-17.99-3.34-23.34-10.02-5.42-6.68-7.35-15.4-5.78-26.17l1.18-8.96h.12l6.25-44.67Z"/><path d="M84.63,152.4h-23.93l16.26-115.51h23.81l-1.3,9.55c5.42-4.01,11.55-6.8,18.39-8.37l1.3-.24c3.85-.71,7.78-1.06,11.79-1.06l-3.3,23.93c-11.24,0-19.88,3.69-25.93,11.08-4.64,5.66-7.62,13.24-8.96,22.75l-8.13,57.87Z"/><path d="M230.89,104.9h-83.45c.94,15.72,9.98,23.57,27.11,23.57,6.99,0,13.32-1.3,18.98-3.89,5.58-2.67,9.82-6.32,12.73-10.96l20.04,10.49c-5.58,8.88-13.24,15.79-22.98,20.74-9.74,5.03-20.43,7.54-32.06,7.54-16.82,0-29.51-5.26-38.07-15.79-8.49-10.45-11.51-24.47-9.08-42.08,2.51-17.6,9.39-31.63,20.63-42.08,11.31-10.53,25.18-15.79,41.61-15.79,14.38,0,25.73,4.09,34.06,12.26,8.25,8.09,12.49,19.21,12.73,33.36.08,3.62-.16,7.35-.71,11.2l-.12,1.06-1.41,10.37ZM208.85,82.27c-1.41-14.46-10.02-21.69-25.81-21.69s-26.56,7.23-32.06,21.69h57.87Z"/><path d="M279.69,128.47c2.36,0,4.6-.12,6.72-.35,2.67-.31,5.07-.86,7.19-1.65,5.34-1.96,8.33-5.19,8.96-9.66.63-4.48-1.45-7.66-6.25-9.55-1.89-.78-4.13-1.33-6.72-1.65-2.04-.24-4.24-.35-6.6-.35-14.61,0-25.3-3.73-32.06-11.2-5.5-6.29-7.62-13.99-6.36-23.1,1.26-9.19,5.54-16.89,12.85-23.1,8.8-7.46,20.55-11.2,35.24-11.2s24.36,3.42,31.12,10.25c5.66,5.74,8.17,12.96,7.54,21.69l-24.04,1.89c.39-3.77-1.61-6.48-6.01-8.13-1.73-.71-3.73-1.18-6.01-1.41-1.89-.24-3.89-.35-6.01-.35s-4.17.12-6.13.35c-2.44.31-4.6.79-6.48,1.41-4.87,1.73-7.58,4.6-8.13,8.6-.63,4.01,1.26,6.88,5.66,8.6,1.73.63,3.77,1.1,6.13,1.41,1.89.24,3.93.35,6.13.35,15.24,0,26.36,3.89,33.36,11.67,5.81,6.44,8.05,14.38,6.72,23.81-1.34,9.51-5.82,17.48-13.44,23.93-9.19,7.78-21.41,11.67-36.66,11.67s-25.58-3.61-32.65-10.84c-5.89-5.97-8.45-13.55-7.66-22.75l24.16-1.89c-.63,4.48,1.45,7.66,6.25,9.55,1.89.79,4.13,1.34,6.72,1.65,1.96.24,4.12.35,6.48.35Z"/><path d="M449.65,104.9h-83.45c.94,15.72,9.98,23.57,27.11,23.57,6.99,0,13.32-1.3,18.98-3.89,5.58-2.67,9.82-6.32,12.73-10.96l20.04,10.49c-5.58,8.88-13.24,15.79-22.98,20.74-9.74,5.03-20.43,7.54-32.06,7.54-16.82,0-29.51-5.26-38.07-15.79-8.49-10.45-11.51-24.47-9.08-42.08,2.51-17.6,9.39-31.63,20.63-42.08,11.31-10.53,25.18-15.79,41.61-15.79,14.38,0,25.73,4.09,34.06,12.26,8.25,8.09,12.49,19.21,12.73,33.36.08,3.62-.16,7.35-.71,11.2l-.12,1.06-1.41,10.37ZM427.6,82.27c-1.41-14.46-10.02-21.69-25.81-21.69s-26.56,7.23-32.06,21.69h57.87Z"/></g></svg>
+      <span class="tag">skills para Claude Code</span>
+    </a>
+    <nav aria-label="secciones">
+      <a href="#instalar">instalar</a>
+      <a href="#como">cómo funciona</a>
+      <a href="#faq">preguntas</a>
+      <a href="https://github.com/trese-digital/reel-desde-video">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">skill gratuita · código abierto · MIT</p>
+      <h1>de video de celular a <em>reel profesional</em>.</h1>
+      <p class="lead">pásale a Claude Code lo que grabaste —aunque venga comprimido por WhatsApp— y te regresa un reel vertical listo para Instagram, TikTok o Shorts: tomas elegidas con datos, imagen estable, color de cine y textos que la app no tapa.</p>
+      <div class="meta">
+        <span class="chip">nivel: intermedio</span>
+        <span class="chip">reels 9:16</span>
+        <span class="chip">edición de video</span>
+        <span class="chip">Hyperframes</span>
+        <span class="chip">Claude Code</span>
+      </div>
+      <div class="botones">
+        <a class="btn btn-pri" href="#instalar">instálala en 2 minutos <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></a>
+        <a class="btn btn-sec" href="https://github.com/trese-digital/reel-desde-video">ver el código</a>
+      </div>
+    </div>
+    <div class="tel" aria-hidden="true">
+      <div class="toma"></div>
+      <div class="scan"></div>
+      <div class="dato">nitidez <b>0.94</b> · sacudida <b>0.3</b></div>
+      <div class="rot"><span>02 —</span>tu historia,<br>tu estilo</div>
+      <div class="linea"><i class="ok"></i><i></i><i class="ok"></i><i class="ok"></i><i></i><i class="ok"></i><i></i><i class="ok"></i></div>
+    </div>
+  </div>
+
+  <section class="sec" id="que">
+    <div class="wrap">
+      <p class="num">01</p>
+      <h2>qué hace</h2>
+      <p class="intro">un reel bonito con tomas movidas se ve amateur; uno sencillo con tomas nítidas se ve profesional. por eso la skill primero mide, luego elige y al final decora.</p>
+      <div class="grid4">
+        <div class="card">
+          <svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M245.48,125.57c-.34-.78-8.66-19.23-27.24-37.81C201,70.54,171.38,50,128,50S55,70.54,37.76,87.76c-18.58,18.58-26.9,37-27.24,37.81a6,6,0,0,0,0,4.88c.34.77,8.66,19.22,27.24,37.8C55,185.47,84.62,206,128,206s73-20.53,90.24-37.75c18.58-18.58,26.9-37,27.24-37.8A6,6,0,0,0,245.48,125.57ZM128,194c-31.38,0-58.78-11.42-81.45-33.93A134.77,134.77,0,0,1,22.69,128,134.56,134.56,0,0,1,46.55,95.94C69.22,73.42,96.62,62,128,62s58.78,11.42,81.45,33.94A134.56,134.56,0,0,1,233.31,128C226.94,140.21,195,194,128,194Zm0-112a46,46,0,1,0,46,46A46.06,46.06,0,0,0,128,82Zm0,80a34,34,0,1,1,34-34A34,34,0,0,1,128,162Z"/></svg>
+          <h3>mide cada cuadro</h3>
+          <p>nitidez, sacudida, movimiento y exposición de miles de cuadros con OpenCV. arma un ranking de las mejores ventanas de 1.5 s.</p>
+        </div>
+        <div class="card">
+          <svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M220.06,84a102.06,102.06,0,1,1-24.31-32.27l24-24a6,6,0,0,1,8.48,8.49l-96,96a6,6,0,1,1-8.48-8.49l29.39-29.4a42,42,0,1,0,16.78,31.24,6,6,0,1,1,12-.68A54,54,0,1,1,161.7,85.83l25.54-25.55a89.91,89.91,0,1,0,22,28.93A6,6,0,1,1,220.06,84Z"/></svg>
+          <h3>elige la historia</h3>
+          <p>el ranking filtra lo malo; Claude revisa el top a ojo y arma gancho, bloques, remate y cierre en un solo archivo: <code>tomas.json</code>.</p>
+        </div>
+        <div class="card">
+          <svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.84,118.63a6,6,0,0,0-3.73-4.25L150.88,92.17l15-75a6,6,0,0,0-10.27-5.27l-112,120a6,6,0,0,0,2.28,9.71l59.23,22.21-15,75a6,6,0,0,0,3.14,6.52A6.07,6.07,0,0,0,96,246a6,6,0,0,0,4.39-1.91l112-120A6,6,0,0,0,213.84,118.63ZM106,220.46l11.85-59.28a6,6,0,0,0-3.77-6.8l-55.6-20.85,91.46-98L138.12,94.82a6,6,0,0,0,3.77,6.8l55.6,20.85Z"/></svg>
+          <h3>procesa como editor</h3>
+          <p>estabiliza sin arruinar los travellings y aplica el look que elijas: cine, natural, tu propio LUT o nada. acercamientos, cámara lenta y transiciones, todo opcional.</p>
+        </div>
+        <div class="card">
+          <svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></svg>
+          <h3>motion graphics con tu marca</h3>
+          <p>tipografía animada, logo que se arma, cintillos, precios, mapas y transiciones en Hyperframes, diseñados para cada cliente. sin plantillas fijas: lo que imagines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="requisitos">
+    <div class="wrap">
+      <p class="num">02</p>
+      <h2>qué necesitas</h2>
+      <p class="intro">todo corre en tu computadora. lo opcional solo agrega nitidez extra y música.</p>
+      <table>
+        <thead><tr><th>herramienta</th><th>para qué</th><th>costo</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Code</td><td>dirige todo el flujo</td><td>tu plan de Claude</td></tr>
+          <tr><td><code>ffmpeg</code> con vidstab</td><td>cortar, estabilizar, color, exportar</td><td>gratis</td></tr>
+          <tr><td>Python 3.10+ · <code>numpy pillow opencv-python</code></td><td>medir cada cuadro y procesar</td><td>gratis</td></tr>
+          <tr><td>Node 18+ · <code>npx hyperframes</code></td><td>textos y cierre animados</td><td>revisa sus términos</td></tr>
+          <tr><td>Higgsfield <span class="opc">opcional</span></td><td>escalado con IA (Topaz) y música</td><td>≈10 créditos por reel de 25 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="instalar">
+    <div class="wrap">
+      <p class="num">03</p>
+      <h2>instálala</h2>
+      <p class="intro">en Claude Code escribe estos dos comandos. el primero agrega el catálogo de trese, el segundo instala la skill.</p>
+      <div class="copiar">
+        <div class="eti"><span>Claude Code</span><button type="button" data-copiar="cmd">copiar</button></div>
+        <pre id="cmd">/plugin marketplace add trese-digital/reel-desde-video
+/plugin install reel-desde-video@trese-skills</pre>
+      </div>
+      <p class="nota">luego pega este mensaje para que Claude revise y prepare tu computadora (pide permiso antes de instalar nada):</p>
+      <div class="copiar">
+        <div class="eti"><span>prompt de preparación</span><button type="button" data-copiar="prep">copiar</button></div>
+        <pre id="prep">prepara mi computadora para la skill reel-desde-video:
+1. revisa si tengo ffmpeg (con el filtro vidstab), Python 3.10+ y Node 18+. dime qué falta antes de instalar nada y pídeme permiso.
+2. instala las dependencias de Python de requirements.txt de la skill.
+3. confirma con una prueba corta (ffmpeg -filters | vidstab y la versión de npx hyperframes) y dime si quedó lista.</pre>
+      </div>
+      <p class="nota">¿sin plugins? copia <code>skills/reel-desde-video/</code> del repositorio a <code>~/.claude/skills/</code>. en claude.ai: comprime esa carpeta en .zip y súbela en <em>Customize › Skills</em>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="como">
+    <div class="wrap">
+      <p class="num">04</p>
+      <h2>cómo funciona</h2>
+      <p class="intro">diez pasos que Claude sigue solo. cada decisión queda en <code>tomas.json</code>, así un cambio del cliente se rehace en minutos.</p>
+      <ol class="pasos">
+        <li><b>inventario</b><span>duración, resolución y orientación de cada video; fuera duplicados.</span></li>
+        <li><b>entender el contenido</b><span>hojas de contacto para saber qué se vende y qué no conviene mostrar.</span></li>
+        <li><b>medir cada cuadro</b><span>ranking de ventanas por nitidez, sacudida, movimiento y exposición.</span></li>
+        <li><b>revisar el top a ojo</b><span>el número filtra lo malo; el ojo elige lo que cuenta la historia.</span></li>
+        <li><b>armar la historia</b><span>gancho, 4-6 bloques, remate y cierre en <code>tomas.json</code>.</span></li>
+        <li><b>escalar con IA</b><span>opcional: solo las tomas elegidas, y si cambian dos, solo esas dos.</span></li>
+        <li><b>procesar</b><span>estabilizado y el look elegido: color, acercamientos, cámara lenta, transiciones.</span></li>
+        <li><b>logo</b><span>fondo transparente y, si se puede, icono y nombre por separado para animarlos.</span></li>
+        <li><b>motion graphics</b><span>capas libres en Hyperframes: textos, logo, cintillos o lo que pida la historia, con la marca del cliente.</span></li>
+        <li><b>exportar</b><span>alta calidad bajo el tamaño que pidas, más copia ligera para el celular.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="usar">
+    <div class="wrap">
+      <p class="num">05</p>
+      <h2>úsala</h2>
+      <p class="intro">pon tus videos en una carpeta <code>videos/</code> y pídelo como se lo pedirías a un editor.</p>
+      <div class="grid2">
+        <div class="copiar">
+          <div class="eti"><span>primer reel</span><button type="button" data-copiar="u1">copiar</button></div>
+          <pre id="u1">hazme un reel para Instagram de unos 25 segundos con los videos de la carpeta videos/. es para promocionar la apertura del local; el logo está en logo.png y quiero el nombre animado al final. no inventes el teléfono.</pre>
+        </div>
+        <div class="copiar">
+          <div class="eti"><span>ajustes</span><button type="button" data-copiar="u2">copiar</button></div>
+          <pre id="u2">cambia la toma de las bebidas por la de los vasos en la charola, pon los textos en la parte de abajo y expórtalo en menos de 100 MB.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="aprendido">
+    <div class="wrap">
+      <p class="num">06</p>
+      <h2>lo que aprendimos haciéndola</h2>
+      <p class="intro">salió de reels reales hechos con material de celular. estos tropiezos ya vienen resueltos dentro de la skill.</p>
+      <ul class="aprend">
+        <li><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg><span>elegir tomas viendo miniaturas metió 4 tomas movidas de 15. medir cada cuadro primero las sacó todas.</span></li>
+        <li><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg><span>el estabilizador confunde un travelling con sacudida y mete un zoom enorme. esas tomas se marcan para no estabilizarse.</span></li>
+        <li><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg><span>Instagram y TikTok tapan la parte de abajo con el nombre y el pie de foto. la skill sabe dónde están las zonas seguras.</span></li>
+        <li><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg><span>el escalado con IA ayuda pero no hace milagros con video de WhatsApp: pide los originales del celular cuando la calidad importe.</span></li>
+        <li><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg><span>el ranking premia la textura (hielo, latas, manteles) aunque no venda nada. el número es filtro de calidad, no guion.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <p class="num">07</p>
+      <h2>preguntas frecuentes</h2>
+      <details><summary>¿cuánto cuesta?</summary><p>la skill es gratis y de código abierto (MIT). lo único que pagas es tu plan de Claude. el escalado con IA y la música con Higgsfield son opcionales: un reel de ~25 s gastó unos 13 créditos en total.</p></details>
+      <details><summary>¿mis videos se suben a algún lado?</summary><p>no. el análisis, el procesado y la exportación corren en tu computadora. solo si eliges el escalado con IA se suben las tomas elegidas a Higgsfield.</p></details>
+      <details><summary>¿por qué los textos vienen sin diseño?</summary><p>porque cada marca tiene el suyo. la skill te deja los contenedores con los tiempos exactos de cada bloque; tú o Claude les ponen tipografía, colores y animación con tu identidad, y puedes guardar eso como tu plantilla.</p></details>
+      <details><summary>¿funciona en Windows, Mac y Linux?</summary><p>los scripts son Python puro más ffmpeg. está probada en Windows 11; en Mac y Linux debería funcionar igual, si encuentras un problema abre un issue en GitHub.</p></details>
+      <details><summary>¿para qué tipo de videos sirve?</summary><p>para cualquier material grabado del que quieras sacar un reel corto: eventos, obras, tiendas, productos, inmuebles, restaurantes, servicios. no trae un estilo fijo: el color, el ritmo, los textos y los motion graphics se deciden en cada proyecto.</p></details>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="wrap">
+      <h2>graba con el celular. Claude edita.</h2>
+      <p>instálala, pásale tus videos y revisa el resultado. si te sirve, cuéntanos qué hiciste con ella.</p>
+      <div class="botones">
+        <a class="btn btn-sec" href="#instalar">instalar ahora</a>
+        <a class="btn btn-sec" href="https://github.com/trese-digital/reel-desde-video">ver en GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f">
+      <svg viewBox="0 0 240 240" aria-hidden="true"><path d="M120 40 L210 195 Q120 175 30 195 Z" fill="#010fe1"/></svg>
+      <span>trese · profesionalizamos tu marketing digital<br><a href="mailto:contacto@trese.digital">contacto@trese.digital</a> · <a href="https://trese.mx">trese.mx</a> · @trese.eee · león, méxico</span>
+    </div>
+    <span>licencia MIT · 2026</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll("[data-copiar]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = document.getElementById(b.dataset.copiar).innerText;
+      navigator.clipboard.writeText(t).then(function () {
+        var o = b.textContent; b.textContent = "copiado"; setTimeout(function () { b.textContent = o; }, 1600);
+      });
+    });
+  });
+</script>
+</body>
+</html>

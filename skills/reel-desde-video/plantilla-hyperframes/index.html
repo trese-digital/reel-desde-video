@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Esqueleto generado por reel-desde-video/generar_hyperframes.py. No lleva diseño: el fondo es el
+         video ya procesado y cada capa de tomas.json es una sub-composición en compositions/<id>.html,
+         con sus tiempos calculados. El diseño (tipografía, color, motion graphics) lo pones tú dentro de
+         cada capa (ver references/motion-graphics.md). -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: {{ANCHO}}px;
+        height: {{ALTO}}px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      #fondo {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: {{ANCHO}}px;
+        height: {{ALTO}}px;
+        object-fit: cover;
+        z-index: 1;
+      }
+{{ESTILOS_CAPAS}}
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="{{DUR_TOTAL}}"
+      data-width="{{ANCHO}}"
+      data-height="{{ALTO}}"
+    >
+      <video
+        id="fondo"
+        class="clip"
+        src="assets/fondo.mp4"
+        data-start="0"
+        data-duration="{{DUR_FONDO}}"
+        data-track-index="0"
+        muted
+        playsinline
+      ></video>
+{{AUDIO}}
+{{CAPAS}}
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

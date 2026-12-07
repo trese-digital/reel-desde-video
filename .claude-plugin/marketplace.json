@@ -1,0 +1,15 @@
+{
+  "name": "trese-skills",
+  "description": "Skills de Trese Digital para Claude Code: producción de video y contenido para negocios.",
+  "owner": {
+    "name": "Trese Digital",
+    "url": "https://github.com/trese-digital"
+  },
+  "plugins": [
+    {
+      "name": "reel-desde-video",
+      "source": "./",
+      "description": "Reel vertical 9:16 profesional a partir de video grabado con celular."
+    }
+  ]
+}

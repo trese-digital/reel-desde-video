@@ -1,0 +1,142 @@
+{
+  "videos": "videos",
+  "fps": 30,
+  "salida": {
+    "ancho": 1080,
+    "alto": 1920
+  },
+  "musica": "assets/musica.mp3",
+  "estilo": {
+    "color": "natural",
+    "estabilizar": true,
+    "acercamiento": 0.03,
+    "alternar": true,
+    "vineta": 0.15,
+    "transiciones": [
+      {
+        "antes_de_toma": 2,
+        "tipo": "fundido_cruzado",
+        "dur": 0.5
+      },
+      {
+        "antes_de_toma": 4,
+        "tipo": "destello_blanco",
+        "dur": 0.2
+      }
+    ],
+    "grano": 2
+  },
+  "tomas": [
+    {
+      "video": "fachada.mp4",
+      "inicio": 4,
+      "dur": 2,
+      "nota": "gancho: la fachada con el letrero"
+    },
+    {
+      "video": "interior.mp4",
+      "inicio": 10.5,
+      "dur": 1.5,
+      "nota": "recorrido por el pasillo, camara en movimiento",
+      "estabilizar": false
+    },
+    {
+      "video": "estante.mp4",
+      "inicio": 3,
+      "dur": 2,
+      "cx": 0.55,
+      "nota": "primer plano de productos"
+    },
+    {
+      "video": "caja.mp4",
+      "inicio": 6,
+      "dur": 2,
+      "velocidad": 0.5,
+      "nota": "camara lenta: se entrega una bolsa (se leen 1.0 s del original)"
+    },
+    {
+      "video": "equipo.mp4",
+      "inicio": 0,
+      "dur": 2,
+      "zoom": 0.05,
+      "nota": "remate: el equipo recibe a los clientes"
+    }
+  ],
+  "capas": [
+    {
+      "id": "gancho",
+      "tipo": "texto",
+      "desde": "toma:0",
+      "contenido": {
+        "kicker": "Gran apertura",
+        "lineas": [
+          "Ya llegamos",
+          "a tu colonia"
+        ]
+      },
+      "posicion": "zona_segura",
+      "nota": "pregunta o promesa corta sobre la primera toma"
+    },
+    {
+      "id": "recorrido",
+      "tipo": "texto",
+      "desde": "toma:1",
+      "hasta": "toma:2",
+      "contenido": {
+        "num": "01",
+        "lineas": [
+          "Todo en",
+          "un solo lugar"
+        ]
+      },
+      "posicion": "zona_segura"
+    },
+    {
+      "id": "promo",
+      "tipo": "motion",
+      "desde": "toma:3",
+      "hasta": "toma:3",
+      "contenido": {
+        "etiqueta": "Promoción de apertura",
+        "precio": "$99",
+        "detalle": "Solo el primer fin de semana"
+      },
+      "posicion": "centro",
+      "nota": "etiqueta de precio animada en el corte; datos genéricos de ejemplo, usa los reales del cliente"
+    },
+    {
+      "id": "remate",
+      "tipo": "texto",
+      "desde": "toma:4",
+      "hasta": "toma:4+",
+      "contenido": {
+        "kicker": "Te esperamos",
+        "lineas": [
+          "Pásate a conocernos"
+        ]
+      },
+      "posicion": "zona_segura"
+    },
+    {
+      "id": "cierre",
+      "tipo": "cierre",
+      "desde": "fin-0.5",
+      "hasta": "fin+3.5",
+      "contenido": {
+        "logo": "assets/logo.png",
+        "logo_icono": "assets/logo-icono.png",
+        "logo_texto": "assets/logo-texto.png",
+        "nombre": "Nombre de la tienda",
+        "cta": "Ven a conocernos",
+        "contacto": "Escríbenos por WhatsApp"
+      },
+      "posicion": "centro",
+      "nota": "logo animado por partes (icono y texto); si no hay logo, solo el nombre como texto"
+    }
+  ],
+  "marca": {
+    "acento": "#E8A24A",
+    "tinta": "#2B1D14",
+    "fuente_titulos": "Playfair Display"
+  }
+}
